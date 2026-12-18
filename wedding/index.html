@@ -71,9 +71,13 @@
     .inv-qr{width:230px;}
     .inv-hall{font-size:16px;}
   }
+
+  .inv-motes{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none;}
+  .inv-card{position:relative;z-index:1;}
 </style>
 </head>
 <body>
+<canvas class="inv-motes" id="inv-motes" aria-hidden="true"></canvas>
 <main class="inv-card">
   <div class="inv-frame">
     <div class="inv-watermark"><svg class="inv-mandala-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false">
@@ -159,5 +163,57 @@
     <p class="inv-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=MSK+Wedding+and+Convention+Hall+Tiruvallur">Open in Google Maps</a></p>
   </div>
 </main>
+
+<script>
+(function(){
+  var c=document.getElementById('inv-motes');
+  if(!c||!c.getContext) return;
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(mq.matches){ c.style.display='none'; return; }
+  var ctx=c.getContext('2d');
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var W=0,H=0,motes=[],COUNT=22,raf=null,running=false,last=0,acc=0;
+  function size(){
+    W=window.innerWidth; H=window.innerHeight;
+    c.width=Math.round(W*dpr); c.height=Math.round(H*dpr);
+    c.style.width=W+'px'; c.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function seed(){
+    motes=[];
+    for(var i=0;i<COUNT;i++){
+      motes.push({x:Math.random()*W, y:Math.random()*H,
+        r:1.0+Math.random()*1.3, vy:5+Math.random()*9,
+        phase:Math.random()*6.2832, speed:0.15+Math.random()*0.25,
+        alpha:0.24+Math.random()*0.24});
+    }
+  }
+  function frame(t){
+    if(!running) return;
+    var dt=Math.min((t-last)/1000,0.05); last=t; acc+=dt;
+    if(acc<1/30){ raf=requestAnimationFrame(frame); return; }
+    var step=acc; acc=0;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<motes.length;i++){
+      var m=motes[i];
+      m.y+=m.vy*step; m.phase+=m.speed*step;
+      if(m.y-m.r>H){ m.y=-m.r*2; m.x=Math.random()*W; }
+      var x=m.x+Math.sin(m.phase)*8;
+      var a=m.alpha*(0.75+0.25*Math.sin(m.phase*1.3));
+      ctx.beginPath(); ctx.arc(x,m.y,m.r*2.6,0,6.2832);
+      ctx.fillStyle='rgba(247,235,192,'+(a*0.16).toFixed(3)+')'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x,m.y,m.r,0,6.2832);
+      ctx.fillStyle='rgba(240,214,140,'+a.toFixed(3)+')'; ctx.fill();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(running) return; running=true; last=performance.now(); acc=1; raf=requestAnimationFrame(frame); }
+  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=null; }
+  size(); seed(); start();
+  window.addEventListener('resize',function(){ size(); seed(); },{passive:true});
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
+  if(mq.addEventListener){ mq.addEventListener('change',function(e){ if(e.matches){ stop(); c.style.display='none'; } else { c.style.display='block'; size(); seed(); start(); } }); }
+})();
+</script>
 </body>
 </html>
