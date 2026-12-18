@@ -74,9 +74,24 @@
 
   .inv-motes{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none;}
   .inv-card{position:relative;z-index:1;}
+
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes invFadeUp{from{opacity:0;transform:translate3d(0,10px,0);}to{opacity:1;transform:none;}}
+    @keyframes invFadeUpSm{from{opacity:0;transform:translate3d(0,6px,0);}to{opacity:1;transform:none;}}
+    @keyframes invDraw{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+    .reveal-on .inv-frame{animation:invFadeUp 420ms cubic-bezier(.22,1,.36,1) 0ms both;}
+    .reveal-on .inv-head{animation:invFadeUp 400ms cubic-bezier(.22,1,.36,1) 160ms both;}
+    .reveal-on .inv-divider{animation:invDraw 420ms cubic-bezier(.65,0,.35,1) 330ms both;transform-origin:50% 50%;}
+    .reveal-on .inv-dates{animation:invFadeUpSm 360ms cubic-bezier(.22,1,.36,1) 470ms both;}
+    .reveal-on .inv-where{animation:invFadeUpSm 360ms cubic-bezier(.22,1,.36,1) 570ms both;}
+    .reveal-on .inv-qr{animation:invFadeUpSm 380ms cubic-bezier(.22,1,.36,1) 660ms both;}
+    .reveal-on .inv-caption{animation:invFadeUpSm 300ms cubic-bezier(.22,1,.36,1) 720ms both;}
+    .reveal-on .inv-link{animation:invFadeUpSm 300ms cubic-bezier(.22,1,.36,1) 760ms both;}
+  }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('reveal-on');setTimeout(function(){document.documentElement.classList.remove('reveal-on');},1400);</script>
 <canvas class="inv-motes" id="inv-motes" aria-hidden="true"></canvas>
 <main class="inv-card">
   <div class="inv-frame">
