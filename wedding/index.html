@@ -51,14 +51,18 @@
   .inv-hall{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:15px;font-weight:600;line-height:1.45;color:var(--inv-gold-bright);}
   .inv-street{margin:5px 0 0;font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:13.5px;font-weight:350;line-height:1.7;color:var(--inv-soft);}
   .inv-note{margin:9px 0 0;font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:12.5px;font-weight:350;line-height:1.6;color:var(--inv-soft);}
-  .inv-qr{width:200px;margin:22px auto 0;padding:11px;background:#fff;box-shadow:0 0 0 0.9px var(--inv-gold);}
+  .inv-qr{width:168px;margin:22px auto 0;padding:10px;background:#fff;box-shadow:0 0 0 0.9px var(--inv-gold);}
   .inv-qr img{display:block;width:100%;height:auto;}
   .inv-caption{margin:11px 0 0;font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:12px;font-weight:350;line-height:1.5;text-align:center;color:var(--inv-soft);}
   .inv-link{margin:12px 0 0;text-align:center;font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;}
   .inv-link a{color:var(--inv-gold);text-decoration-color:rgba(216,184,99,0.5);}
+  .inv-rsvp{margin:14px 0 0;text-align:center;}
+  .inv-rsvp a{display:inline-block;padding:8px 20px;border:0.9px solid var(--inv-gold);border-radius:2px;background:rgba(216,184,99,0.07);
+    font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:13px;line-height:1.5;letter-spacing:0.02em;
+    color:var(--inv-gold-bright);text-decoration:none;}
   .inv-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
   @media (max-width:359px){
-    .inv-date{font-size:14.5px;} .inv-time{font-size:12.5px;} .inv-day{font-size:14px;} .inv-qr{width:186px;}
+    .inv-date{font-size:14.5px;} .inv-time{font-size:12.5px;} .inv-day{font-size:14px;} .inv-qr{width:158px;}
   }
   @media (min-width:768px){
     .inv-card{padding:20px;}
@@ -68,7 +72,7 @@
     .inv-divider-svg{width:240px;}
     .inv-dates{margin-top:22px;}
     .inv-day{font-size:16px;} .inv-date{font-size:17px;} .inv-time{font-size:13.5px;}
-    .inv-qr{width:230px;}
+    .inv-qr{width:196px;}
     .inv-hall{font-size:16px;}
   }
 
@@ -86,7 +90,8 @@
     .reveal-on .inv-where{animation:invFadeUpSm 360ms cubic-bezier(.22,1,.36,1) 570ms both;}
     .reveal-on .inv-qr{animation:invFadeUpSm 380ms cubic-bezier(.22,1,.36,1) 660ms both;}
     .reveal-on .inv-caption{animation:invFadeUpSm 300ms cubic-bezier(.22,1,.36,1) 720ms both;}
-    .reveal-on .inv-link{animation:invFadeUpSm 300ms cubic-bezier(.22,1,.36,1) 760ms both;}
+    .reveal-on .inv-rsvp{animation:invFadeUpSm 300ms cubic-bezier(.22,1,.36,1) 760ms both;}
+    .reveal-on .inv-link{animation:invFadeUpSm 300ms cubic-bezier(.22,1,.36,1) 800ms both;}
   }
 </style>
 </head>
@@ -175,6 +180,7 @@
 
     <div class="inv-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqCAIAAABED5ptAAALKElEQVR4nO3dMW4DyRVFUcvQXpx4CV6+l+DEq6HTcVKQplHz/yXPySU22eRFJw/19Xq9/gZAzd+nLwCAP0O+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyDpe+qF//XPf0y99CX//s9/L/3nJ5/V+aru3YUnn0bxqqb+872/fWLqdafc++2fefoGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSJJvgCT5BkgaW12eTa2YznauxaZWeVP36N6ib+r9Tt2Fnb+ynVe187fv6RsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIGnp6vJs51mIZ1PnVe7csJ1NLQnf77zKqRNHd/6Ozoq/FE/fAEnyDZAk3wBJ8g2QJN8ASfINkCTfAEnyDZAk3wBJydXl+5laqZ1ft7hCPNu52dt599nP0zdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJLVZcD7nZM5taucWmzeu4NTy0mLzQ08fQMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJCVXlxZff7RzV1m8RztPhpw6n9P3aj9P3wBJ8g2QJN8ASfINkCTfAEnyDZAk3wBJ8g2QJN8ASUtXl/eWZvzck2Xd1N9OKX5WOz9nv/2f8/QNkCTfAEnyDZAk3wBJ8g2QJN8ASfINkCTfAEnyDZA0trrcuZ3b6cl27mznwq24M7z3fZ4663Lqdfk5T98ASfINkCTfAEnyDZAk3wBJ8g2QJN8ASfINkCTfAElfr9dr5IXvbeem7NySPfmsppaEO09ZLG4Up96R3+9fw9M3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0DS2FmXT0ydZzhl6h1NreOmXndqhfjEzgVj8Q7uvL9nnr4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZKSq8viGvDJLuvepuveOYr3TG1ud57Aec/7bZt3XtUTnr4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZK+Xq/XyAvf25IVTyw8e79r3rn2LH5Wxc/5iXufRnFH6ukbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyBp7KzL4npq595v56dxb/t6NvWO7v3nnb+Fs52/suKu8szTN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdA0thZl1Omllc7t3Pvt1B9v33jvZNOd55mWTS12PT0DZAk3wBJ8g2QJN8ASfINkCTfAEnyDZAk3wBJ8g2Q9Iary6kt2b2F2/tt54pL0Z3LyZ12noN6VvycPX0DJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyR9T71wcYd273WLi6+pc0Hv/e0Tn3aG6s6/PSv+ys48fQMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJI2ddbnzhMZPO69y5/u997dnO09onDpj82zn/f20Taanb4Ak+QZIkm+AJPkGSJJvgCT5BkiSb4Ak+QZIkm+ApLHV5dnODdvZztMO+bmdS8Kz4lL00zbG93j6BkiSb4Ak+QZIkm+AJPkGSJJvgCT5BkiSb4Ak+QZIesPVZfFswHt2rvLOisvY99u+7two7tyvTvH0DZAk3wBJ8g2QJN8ASfINkCTfAEnyDZAk3wBJ8g2QNLa6vLfaKu7BpraRxZ3h1DXvXPQVT+A8K37bnXUJwC/IN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkfU9fwF+tuHCbWppN/eezneeR7lw/Ttm5b9z5O3rC0zdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QNLYWZdnxR3azvMMn/zns3t3YWqh+kRxV7nzRMonpq7KWZcA/IJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0DS0tXllOIK8YmdZ2y+37mRUyvEs+J6+Ymd7/cJT98ASfINkCTfAEnyDZAk3wBJ8g2QJN8ASfINkCTfAElWl/+nuPebOhly54atuNl7v7tw9n4nYTrrEoBfkG+AJPkGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSPqevoCSJ7us4p7z3krt3uveO2Pz3t+eFU8N3blA3nni6BOevgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BksZWlzvPu7v3t/dO0vu0TeY9Oz/ns51XdVb87e/k6RsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbICl51mXx9L+zndu5J1f15JO8d4/O7r2je3b+Fs6m/vP78fQNkCTfAEnyDZAk3wBJ8g2QJN8ASfINkCTfAEnyDZD09Xq9Rl54amc4tekqLjbvLQl33t+znYu+nXe/uBOe+s9PePoGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSJJvgCT5BkgaO+uyuAe7t+jb+Y6KO8OznXf/bOf93fndOJu6g/d4+gZIkm+AJPkGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSFp61uXZefH1aWf07fwknyjehXuve/bkDu68+08Ut9xPePoGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSJJvgCT5BkhaurqcWrgV942ftjQ727kzLO4bi+eCPrHz+3zm6RsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkuQbIOl7+gL+jJ1nAz4xtfjaudh8chemzn4s3sEnPm1XufPue/oGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSJJvgCT5BkhKri7P7p0ruHOz937/+R4bxZ8rXvPUmneKp2+AJPkGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSJJvgKSv1+s1fQ0f4d5ic8q9HdqnrVufuPfd2Hny570TVp+8rrMuAfgF+QZIkm+AJPkGSJJvgCT5BkiSb4Ak+QZIkm+ApLGzLncuCZ94clZecWe4c4f2RPEuPDG19b33Wd371u38Pnv6BkiSb4Ak+QZIkm+AJPkGSJJvgCT5BkiSb4Ak+QZIGjvrsrjZ+7TzKqf2fmc7T1nc+Y6mvnXFsy6LRfL0DZAk3wBJ8g2QJN8ASfINkCTfAEnyDZAk3wBJ8g2QNHbW5RM714A7X3fqvMon92jqlMUp99aAO79X9xSXz094+gZIkm+AJPkGSJJvgCT5BkiSb4Ak+QZIkm+AJPkGSEquLvmje6f/3ePcyJ//53ubzOI28skd3Hle5ROevgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGS5BsgSb4BkqwuA3Yu63Ze1RM7F5tTm8yzqbNMd34aUzx9AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkJVeXxX3UvWue2rBNvaNPO6/yiZ2/lHt38NM2mZ6+AZLkGyBJvgGS5BsgSb4BkuQbIEm+AZLkGyBJvgGSlq4ud56F+MSTd3RvLbbzcy6e3zj1n6ded+fn/OR1d+4qzzx9AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkfb1er+lrAODXPH0DJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyTJN0CSfAMkyTdAknwDJMk3QJJ8AyT9D9DXqnwrXJE0AAAAAElFTkSuQmCC" alt="QR code that opens MSK Wedding and Convention Hall, Tiruvallur, in Google Maps" width="490" height="490"></div>
     <p class="inv-caption">Scan to open the hall in Google Maps.</p>
+    <p class="inv-rsvp"><a href="https://forms.gle/WxL3kSZtKd2VutAt7" target="_blank" rel="noopener">RSVP</a></p>
     <p class="inv-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=MSK+Wedding+and+Convention+Hall+Tiruvallur">Open in Google Maps</a></p>
   </div>
 </main>
