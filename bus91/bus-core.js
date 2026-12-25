@@ -57,20 +57,23 @@
     return cands[0];
   }
 
-  // Split live rows into the directions on show; rows that fit none go to the largest.
+  /* Split live rows into the directions on show. Nothing is ever dropped:
+     a row whose direction is unclear, or whose direction is not on show, comes
+     back in `other` so the page can still put it in front of you. */
   function groupRows(rows, dirs, stopId, stopLat, stopLon, maxDirs) {
-    const groups = dirs.map(d => ({ dir: d, rows: [], unsure: 0 }));
+    const groups = dirs.map(d => ({ dir: d, rows: [] }));
+    const other = [];
     for (const b of rows) {
       const hit = classify(b, dirs, stopId, stopLat, stopLon);
-      if (hit) {
-        const g = groups.find(x => x.dir === hit.dir);
-        if (g) { g.rows.push(b); continue; }
-      }
-      groups[0].rows.push(b);
-      groups[0].unsure++;
+      const g = hit ? groups.find(x => x.dir === hit.dir) : null;
+      if (g) g.rows.push(b);
+      else other.push({ row: b, dir: null });
     }
-    groups.sort((a, b) => (b.dir.trips || 0) - (a.dir.trips || 0));
-    return groups.slice(0, maxDirs || 2);
+    // a direction that actually has buses on it beats a busier one that has none
+    groups.sort((a, b) => (b.rows.length ? 1 : 0) - (a.rows.length ? 1 : 0) || (b.dir.trips || 0) - (a.dir.trips || 0));
+    const keep = maxDirs || 2;
+    groups.slice(keep).forEach(g => g.rows.forEach(r => other.push({ row: r, dir: g.dir })));
+    return { groups: groups.slice(0, keep), other: other };
   }
 
   function prettyDir(name) {
