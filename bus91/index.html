@@ -199,7 +199,7 @@ async function positions(route) {
 
 /* ---------- rendering ---------- */
 
-function rowNode(b) {
+function rowNode(b, dirName) {
   const li = el("li", "row");
   const m = el("div", "min" + (b.in_min <= 0 ? " now" : ""));
   m.textContent = C.minLabel(b.in_min);
@@ -211,6 +211,7 @@ function rowNode(b) {
   const bus = el("div", "bus", b.bus || "bus");
   if (b.ac) bus.appendChild(el("span", "tag", "AC"));
   mid.appendChild(bus);
+  if (dirName !== undefined) mid.appendChild(el("div", "when", dirName));
   li.appendChild(mid);
 
   const d = C.delayLabel(b.delay_min);
@@ -252,18 +253,18 @@ function renderStop(host, data, shape, route, posMap) {
     card.appendChild(b);
   }
 
-  const groups = C.groupRows(live, shape, stop.stop_ids && stop.stop_ids[0], stop.lat, stop.lon, 2);
-  const unknown = groups[0] && groups[0].unsure ? groups[0].rows.filter(r => !C.classify(r, shape, stop.stop_ids && stop.stop_ids[0], stop.lat, stop.lon)) : [];
+  const stopId = stop.stop_ids && stop.stop_ids[0];
+  const split = C.groupRows(live, shape, stopId, stop.lat, stop.lon, 2);
 
   if (!live.length) {
     const b = el("div", "banner warn");
-    const s = el("b", null, "No bus is reporting at this stop right now.");
-    b.appendChild(s);
+    const s2 = el("b", null, "No bus is reporting at this stop right now.");
+    b.appendChild(s2);
     b.appendChild(document.createTextNode(" Only the timetable below is left to go on."));
     card.appendChild(b);
   }
 
-  groups.forEach((g, i) => {
+  split.groups.forEach((g, i) => {
     const box = el("div", "dir" + (i === 0 ? " first" : ""));
     const h = el("div", "dir-head");
     h.appendChild(el("b", null, "Towards " + C.prettyDir(g.dir.towards)));
@@ -271,11 +272,10 @@ function renderStop(host, data, shape, route, posMap) {
     h.appendChild(el("em", null, hw && hw.every_min ? "every " + hw.every_min + " min" : (hw && hw.departures ? hw.departures + " in the next 90 min" : "")));
     box.appendChild(h);
 
-    const rows = g.rows.filter(r => unknown.indexOf(r) < 0);
-    if (rows.length) {
-      rows.sort((a, b) => a.in_min - b.in_min);
+    if (g.rows.length) {
+      g.rows.sort((a, b) => a.in_min - b.in_min);
       const ul = el("ul", "rows");
-      rows.slice(0, ROWS_PER_DIR).forEach(b => ul.appendChild(rowNode(b)));
+      g.rows.slice(0, ROWS_PER_DIR).forEach(b => ul.appendChild(rowNode(b)));
       box.appendChild(ul);
     } else {
       box.appendChild(el("div", "none", "No live bus this way."));
@@ -290,15 +290,18 @@ function renderStop(host, data, shape, route, posMap) {
     card.appendChild(box);
   });
 
-  if (unknown.length) {
+  if (split.other.length) {
     const box = el("div", "dir");
     const h = el("div", "dir-head");
-    h.appendChild(el("b", null, "Direction not clear"));
-    h.appendChild(el("em", null, "the feed gave no position for these"));
+    h.appendChild(el("b", null, "Also at this stop"));
+    h.appendChild(el("em", null, "other directions or no position yet"));
     box.appendChild(h);
-    unknown.sort((a, b) => a.in_min - b.in_min);
+    split.other.sort((a, b) => a.row.in_min - b.row.in_min);
     const ul = el("ul", "rows");
-    unknown.slice(0, ROWS_PER_DIR).forEach(b => ul.appendChild(rowNode(b)));
+    split.other.slice(0, ROWS_PER_DIR + 1).forEach(o => {
+      const label = o.dir ? "towards " + C.prettyDir(o.dir.towards) : "direction not clear";
+      ul.appendChild(rowNode(o.row, label));
+    });
     box.appendChild(ul);
     card.appendChild(box);
   }
